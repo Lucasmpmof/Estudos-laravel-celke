@@ -8,7 +8,7 @@
 
     @vite(['resources/css/app.css'])
 
-    <title>Celke</title>
+    <title>Lucas</title>
 </head>
 
 <body>

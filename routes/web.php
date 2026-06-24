@@ -9,3 +9,4 @@ Route::get('/', function () {
 
 Route::get('/create-user', [UserController::class, 'create'])->name('user.create');
 Route::post('/store-user', [UserController::class, 'store'])->name('user.store');
+//Pela Route user.store, ele solicita(ou armazena) a infomação do controller, ver linha 42 de UserController
