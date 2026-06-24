@@ -1,49 +1,37 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>CADATRO</title>
-    <link rel="stylesheet" href="{{ asset ('css/css.css') }}" />
-</head>
-<body>
-    <h1>Cadastro de Usuario</h1>
-     @if (session('sucesso'))
-         <h2 style="color:chartreuse">
-            {{session('sucesso')}}
-        </h2>
-     @endif
-     @if (session('ERRO'))
-         <h2 style="color:red">
-            {{session('ERRO')}}
-         </h2>
-     @endif
+@extends('layouts.admin')
 
-    <form action="{{ route('user.store') }}" method="POST">
-        @csrf
-    
-        <div>
-        <label for="name"> Nome: </label>
-        <input type= "text" name="name" id="name" placeholder="Nome completo"
-        values="{{ old('name') }}"required><br>
+@section('content')   
+
+        <div class="content">
+            <div class="content-title">
+                <h1 class="page-title">Cadastrar Usuário</h1>
+                <a href="#" class="btn-primary">Listar</a>
+            </div>
+
+            <x-alert />
+
+            <form action="{{ route('user.store') }}" method="POST" class="form-container">
+                @csrf
+
+                <div class="mb-4">
+                    <label for="name" class="form-label">Nome:</label>
+                    <input type="text" name="name" id="name" class="form-input"
+                        placeholder="Nome completo do usuário" value="{{ old('name') }}" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="email" class="form-label">E-mail:</label>
+                    <input type="email" name="email" id="email" class="form-input"
+                        placeholder="Melhor e-mail do usuário" value="{{ old('email') }}" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Senha:</label>
+                    <input type="password" name="password" id="password" class="form-input"
+                        placeholder="Senha com no mínimo 6 caracteres" value="{{ old('password') }}" required>
+                </div>
+
+                <button type="submit" class="btn-success">Cadastrar</button>
+            </form>
         </div>
-
-        <div>
-        <label for="email"> E-mail: </label>
-        <input type= "email" name="email" id="email" placeholder="Digite seu e mail"
-        values="{{ old('email') }}"required><br>
-        </div>
-
-        <div>
-        <label for="password"> Senha: </label>
-        <input type= "password" name="password" id="password" placeholder="Digite sua senha"
-        values="{{ old('password') }}"required><br>
-        </div>
-
-        <button type="submit">Cadastrar</button>
-    </form>
-    <a href="{{ route('iniciar') }}">Voltar</a>
-    <script  src= "{{ asset('javascript/js.js') }}"></script>
-</body>
-</html>
+@endsection
